@@ -51,12 +51,7 @@ class ProfileTab
     /** @return array<string, string> */
     private static function options(): array
     {
-        $options = [];
-        foreach (self::preferences()->enabled() as $ide) {
-            $options[$ide->value] = $ide->getLabel();
-        }
-
-        return $options;
+        return Ide::options(self::preferences()->enabled());
     }
 
     private static function preferences(): PreferenceService

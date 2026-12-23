@@ -46,10 +46,7 @@ class ExchangeController
 
         [$user, $server, $ide] = $grant;
 
-        if ($this->atKeyLimit($user)) {
-            return $this->limitError();
-        }
-
+        // createToken() checks the key limit once more, for a key created since the check above.
         try {
             $token = $user->createToken($this->memo($ide, $device), []);
         } catch (DisplayException $exception) {

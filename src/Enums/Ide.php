@@ -42,11 +42,6 @@ enum Ide: string
         };
     }
 
-    public function isJetBrains(): bool
-    {
-        return !$this->isVsCode();
-    }
-
     public function isVsCode(): bool
     {
         return $this === self::VsCode;
@@ -85,11 +80,14 @@ enum Ide: string
         ], '', '&', PHP_QUERY_RFC3986);
     }
 
-    /** @return array<string, string> */
-    public static function options(): array
+    /**
+     * @param  Ide[]|null  $ides  default: all of them
+     * @return array<string, string> labels by key, for form options
+     */
+    public static function options(?array $ides = null): array
     {
         $options = [];
-        foreach (self::cases() as $ide) {
+        foreach ($ides ?? self::cases() as $ide) {
             $options[$ide->value] = $ide->getLabel();
         }
 

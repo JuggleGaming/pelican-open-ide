@@ -35,7 +35,7 @@ On the plugin list, the plugin's settings choose:
 
 The keys show up under **Profile → API Keys** as e.g. "PhpStorm (MacBook)" and can be revoked there. Behind a reverse proxy, set `TRUSTED_PROXIES`, or all users share one rate limit.
 
-`/api/intellij-open/exchange` and `/vscode-open/exchange` lead to the same endpoint, for IDE extensions released before it existed.
+`/api/intellij-open/exchange` (JetBrains plugin) and `/vscode-open/exchange` (VS Code extension) lead to the same endpoint. The current IDE extensions call these paths, so keep them until both call `/open-in-ide/exchange`.
 
 ## Installing
 

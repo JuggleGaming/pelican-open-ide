@@ -89,14 +89,7 @@ class OpenInIdeAction
         $preferences = App::make(PreferenceService::class);
         $hasMore = count($preferences->choices($user)) < count($preferences->enabled());
 
-        $options = function (Get $get) use ($preferences, $user): array {
-            $options = [];
-            foreach ($preferences->choices($user, (bool) $get('show_all')) as $ide) {
-                $options[$ide->value] = $ide->getLabel();
-            }
-
-            return $options;
-        };
+        $options = fn (Get $get): array => Ide::options($preferences->choices($user, (bool) $get('show_all')));
 
         return [
             ToggleButtons::make('ide')

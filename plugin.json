@@ -1,7 +1,7 @@
 {
     "id": "open-in-ide",
     "name": "Open in IDE",
-    "author": "JoanFo & JuggleGaming",
+    "author": "JoanFo1456 & JuggleGaming",
     "version": "1.0.0",
     "description": "Adds an \"Open in IDE\" button to the file manager and editor. It opens the server in VS Code (Pelican Servers extension) or a JetBrains IDE (Pelican Panel Integration plugin), asks which IDE to use or always uses the one you picked.",
     "category": "plugin",
