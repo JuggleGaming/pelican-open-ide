@@ -35,6 +35,9 @@ On the plugin list, the plugin's settings choose:
 
 The keys show up under **Profile → API Keys** as e.g. "PhpStorm (MacBook)" and can be revoked there. Behind a reverse proxy, set `TRUSTED_PROXIES`, or all users share one rate limit.
 
+This plugin is based on
+https://github.com/JoanFo1456/vscode-open & https://github.com/JuggleGaming/intellij-open
+
 ## License
 
 AGPL-3.0
