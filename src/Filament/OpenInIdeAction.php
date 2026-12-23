@@ -10,8 +10,8 @@ use App\Models\Server;
 use App\Models\User;
 use Filament\Actions\Action;
 use Filament\Facades\Filament;
-use Filament\Forms\Components\Checkbox;
 use Filament\Forms\Components\Field;
+use Filament\Forms\Components\Toggle;
 use Filament\Forms\Components\ToggleButtons;
 use Filament\Notifications\Notification;
 use Filament\Schemas\Components\Utilities\Get;
@@ -51,13 +51,8 @@ class OpenInIdeAction
             ->modalIcon(TablerIcon::Code)
             ->modalWidth(Width::Large)
             ->modalSubmitActionLabel(fn () => trans('open-in-ide::actions.open_once'))
-            ->extraModalFooterActions(fn (Action $action) => [
-                $action->makeModalSubmitAction('always', ['always' => true])
-                    ->label(fn () => trans('open-in-ide::actions.open_always'))
-                    ->icon(TablerIcon::Pin),
-            ])
             ->schema(fn () => self::schema())
-            ->action(function (Component $livewire, HandoffService $handoff, PreferenceService $preferences, array $data, array $arguments) {
+            ->action(function (Component $livewire, HandoffService $handoff, PreferenceService $preferences, array $data) {
                 [$user, $server] = self::context() ?? abort(403);
 
                 $ide = self::defaultIde() ?? Ide::tryFrom((string) ($data['ide'] ?? ''));
@@ -67,7 +62,7 @@ class OpenInIdeAction
                     return;
                 }
 
-                if ($arguments['always'] ?? false) {
+                if ($data['always'] ?? false) {
                     $preferences->setDefault($user, $ide);
 
                     Notification::make()
@@ -110,11 +105,14 @@ class OpenInIdeAction
                 ->inline()
                 ->required()
                 ->in(fn (Get $get) => array_keys($options($get))),
-            Checkbox::make('show_all')
+            Toggle::make('show_all')
                 ->label(fn () => trans('open-in-ide::actions.show_all'))
                 ->helperText(fn () => trans('open-in-ide::actions.show_all_help'))
                 ->visible($hasMore)
                 ->live(),
+            Toggle::make('always')
+                ->label(fn () => trans('open-in-ide::actions.open_always'))
+                ->helperText(fn () => trans('open-in-ide::actions.open_always_help')),
         ];
     }
 

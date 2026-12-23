@@ -11,7 +11,7 @@ Requires Pelican Panel `1.0.0-rc.5` or newer.
 
 ## Choosing the IDE
 
-- Without a default IDE, the button asks which IDE to open. **Open** opens it this once, **Always use this IDE** also makes it the default.
+- Without a default IDE, the button asks which IDE to open. With **Always use this IDE** switched on, **Open** also makes it the default.
 - With a default IDE, the button opens it straight away and is labelled with its name ("Open in PhpStorm").
 - Under **Profile → IDE** each user picks a **Default IDE**, or **Ask every time** to be asked on every click again.
 

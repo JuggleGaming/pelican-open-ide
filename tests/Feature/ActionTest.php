@@ -83,8 +83,8 @@ class ActionTest extends TestCase
 
         $page = Livewire::test(ListFiles::class, ['path' => '/']);
         $page->mountAction(OpenInIdeAction::NAME)
-            ->setActionData(['ide' => 'vscode'])
-            ->callMountedAction(['always' => true]);
+            ->setActionData(['ide' => 'vscode', 'always' => true])
+            ->callMountedAction();
 
         $this->assertSame(Ide::VsCode, $this->preferences()->default($user));
         $this->assertStringContainsString('vscode://joanfo1456.pelican-servers/open?', $this->script($page));
@@ -124,6 +124,17 @@ class ActionTest extends TestCase
             $this->assertMatchesRegularExpression('/<button[^>]*class="[^"]*' . preg_quote($classes, '/') . '[^"]*"[^>]*data-open-in-ide/s', $toolbar);
             $this->assertMatchesRegularExpression('/<button[^>]*class="[^"]*fi-ac-[a-z-]*action[^"]*' . preg_quote($classes, '/') . '/s', $toolbar);
         }
+    }
+
+    public function test_the_modal_footer_has_only_open_and_cancel(): void
+    {
+        $this->signIn();
+
+        $page = Livewire::test(ListFiles::class, ['path' => '/'])->mountAction(OpenInIdeAction::NAME);
+        $footer = $page->instance()->getMountedAction()->getVisibleModalFooterActions();
+
+        // Only Filament's own buttons, like the panel's modals: "Always use this IDE" is a toggle in the form.
+        $this->assertSame(['submit', 'cancel'], array_keys($footer));
     }
 
     public function test_the_button_only_shows_to_users_who_can_read_files(): void
