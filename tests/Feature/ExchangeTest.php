@@ -52,8 +52,7 @@ class ExchangeTest extends TestCase
         $this->assertSame(['user_id' => $user->id, 'server_uuid' => $server->uuid, 'ide' => 'vscode'], Cache::get(HandoffService::cacheKey($query['code'])));
         $this->assertSame(0, ApiKey::count());
 
-        $link = $this->app->make(HandoffService::class)->createLink($user, $server, Ide::Cursor, '/');
-        $this->assertStringStartsWith('cursor://joanfo1456.pelican-servers/open?', $link);
+        $link = $this->app->make(HandoffService::class)->createLink($user, $server, Ide::VsCode, '/');
         $this->assertStringNotContainsString('folder=', $link);
     }
 

@@ -33,13 +33,18 @@ class OpenInIdeAction
 {
     public const NAME = 'openInIde';
 
-    public static function make(): Action
+    /**
+     * @param  bool  $inHeader  whether the page header shows the button. Without it, the action can still be
+     *                          mounted, e.g. by the button in the file list's toolbar.
+     */
+    public static function make(bool $inHeader = true): Action
     {
         return Action::make(self::NAME)
             ->label(fn () => self::label())
-            ->icon(fn () => self::defaultIde()?->getIcon() ?? TablerIcon::Code)
+            ->icon(fn () => self::icon())
             ->color('gray')
-            ->visible(fn () => self::context() !== null)
+            ->extraAttributes($inHeader ? [] : ['style' => 'display: none'])
+            ->visible(fn () => self::isAvailable())
             ->modalHidden(fn () => self::defaultIde() !== null)
             ->modalHeading(fn () => trans('open-in-ide::actions.choose'))
             ->modalDescription(fn () => trans('open-in-ide::actions.choose_help'))
@@ -113,7 +118,17 @@ class OpenInIdeAction
         ];
     }
 
-    private static function label(): string
+    public static function isAvailable(): bool
+    {
+        return self::context() !== null;
+    }
+
+    public static function icon(): TablerIcon
+    {
+        return self::defaultIde()?->getIcon() ?? TablerIcon::Code;
+    }
+
+    public static function label(): string
     {
         $ide = self::defaultIde();
 

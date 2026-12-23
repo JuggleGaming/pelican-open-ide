@@ -4,7 +4,7 @@ A [Pelican Panel](https://pelican.dev) plugin that adds an **Open in IDE** butto
 
 The IDE needs its Pelican extension:
 
-- **VS Code** (and VS Code Insiders, VSCodium, Cursor, Windsurf): [Pelican Servers (unofficial)](https://github.com/JoanFo1456/pelican-vscode)
+- **VS Code**: [Pelican Servers (unofficial)](https://github.com/JoanFo1456/pelican-vscode)
 - **JetBrains IDEs** (IntelliJ IDEA, PhpStorm, WebStorm, PyCharm, GoLand, CLion, Rider, RubyMine, RustRover): [Pelican Panel Integration (unofficial)](https://plugins.jetbrains.com/plugin/37176-pelican-panel-integration-unofficial-), opened through the JetBrains Toolbox
 
 Requires Pelican Panel `1.0.0-rc.5` or newer.

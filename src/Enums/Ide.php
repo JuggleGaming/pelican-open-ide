@@ -7,16 +7,12 @@ use App\Enums\TablerIcon;
 /**
  * The IDEs the button can open.
  *
- * The VS Code family opens the "Pelican Servers (unofficial)" extension (joanfo1456.pelican-servers),
+ * VS Code opens the "Pelican Servers (unofficial)" extension (joanfo1456.pelican-servers),
  * the JetBrains IDEs the "Pelican Panel Integration (unofficial)" plugin through the JetBrains Toolbox.
  */
 enum Ide: string
 {
     case VsCode = 'vscode';
-    case VsCodeInsiders = 'vscode-insiders';
-    case VsCodium = 'vscodium';
-    case Cursor = 'cursor';
-    case Windsurf = 'windsurf';
 
     case Idea = 'idea';
     case PhpStorm = 'phpstorm';
@@ -34,10 +30,6 @@ enum Ide: string
     {
         return match ($this) {
             self::VsCode => 'VS Code',
-            self::VsCodeInsiders => 'VS Code Insiders',
-            self::VsCodium => 'VSCodium',
-            self::Cursor => 'Cursor',
-            self::Windsurf => 'Windsurf',
             self::Idea => 'IntelliJ IDEA',
             self::PhpStorm => 'PhpStorm',
             self::WebStorm => 'WebStorm',
@@ -57,7 +49,7 @@ enum Ide: string
 
     public function isVsCode(): bool
     {
-        return in_array($this, [self::VsCode, self::VsCodeInsiders, self::VsCodium, self::Cursor, self::Windsurf], true);
+        return $this === self::VsCode;
     }
 
     public function getIcon(): TablerIcon
@@ -81,7 +73,7 @@ enum Ide: string
                 $query[$isFile ? 'file' : 'folder'] = rtrim(strtr(base64_encode($path), '+/', '-_'), '=');
             }
 
-            return $this->value . '://' . self::VSCODE_EXTENSION . '/open?' . http_build_query($query, '', '&', PHP_QUERY_RFC3986);
+            return 'vscode://' . self::VSCODE_EXTENSION . '/open?' . http_build_query($query, '', '&', PHP_QUERY_RFC3986);
         }
 
         return 'jetbrains://' . $this->value . '/pelican/open?' . http_build_query([

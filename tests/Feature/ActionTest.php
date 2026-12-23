@@ -94,6 +94,21 @@ class ActionTest extends TestCase
         $page->assertSeeHtml('Open in VS Code');
     }
 
+    public function test_the_file_list_shows_the_button_in_its_toolbar_and_not_in_its_header(): void
+    {
+        $this->signIn();
+
+        $html = Livewire::test(ListFiles::class, ['path' => '/'])->html();
+
+        $toolbar = substr($html, (int) strpos($html, 'fi-ta-header-toolbar'));
+        $this->assertStringContainsString('data-open-in-ide', $toolbar);
+        $this->assertStringContainsString("mountAction('openInIde')", $toolbar);
+        $this->assertStringContainsString('Open in IDE', $toolbar);
+
+        $header = substr($html, (int) strpos($html, 'fi-header-actions-ctn'), (int) strpos($html, 'fi-ta-header-toolbar') - (int) strpos($html, 'fi-header-actions-ctn'));
+        $this->assertStringContainsString('display: none', $header);
+    }
+
     public function test_the_button_only_shows_to_users_who_can_read_files(): void
     {
         $this->signIn();
