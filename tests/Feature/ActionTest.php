@@ -8,6 +8,7 @@ use App\Filament\Server\Resources\Files\Pages\ListFiles;
 use App\Models\Server;
 use App\Models\User;
 use Filament\Facades\Filament;
+use Filament\Forms\Components\ToggleButtons;
 use JuggleGaming\OpenInIde\Enums\Ide;
 use JuggleGaming\OpenInIde\Filament\OpenInIdeAction;
 use JuggleGaming\OpenInIde\Services\PreferenceService;
@@ -29,6 +30,13 @@ class ActionTest extends TestCase
         $this->actingAs($user);
 
         return [$user, $server];
+    }
+
+    private function ideField(mixed $page): ToggleButtons
+    {
+        $schema = $page->instance()->getSchema($page->instance()->getMountedActionSchemaName());
+
+        return $schema->getComponent(fn ($component) => $component instanceof ToggleButtons && $component->getName() === 'ide');
     }
 
     private function script(mixed $page): string
@@ -135,6 +143,24 @@ class ActionTest extends TestCase
 
         // Only Filament's own buttons, like the panel's modals: "Always use this IDE" is a toggle in the form.
         $this->assertSame(['submit', 'cancel'], array_keys($footer));
+    }
+
+    public function test_the_selection_offers_the_installed_ides_and_a_link_to_all_of_them(): void
+    {
+        config()->set('open-in-ide.enabled', 'vscode,idea,phpstorm');
+        [$user] = $this->signIn();
+        $this->preferences()->markInstalled($user, Ide::PhpStorm);
+
+        $page = Livewire::test(ListFiles::class, ['path' => '/'])->mountAction(OpenInIdeAction::NAME);
+        $ide = $this->ideField($page);
+
+        $this->assertSame(['phpstorm' => 'PhpStorm'], $ide->getOptions());
+        $this->assertSame(['hint_show_all_ides'], array_values(array_map(fn ($action) => $action->getName(), array_filter($ide->getHintActions(), fn ($action) => $action->isVisible()))));
+
+        $page->setActionData(['show_all' => true]);
+        $ide = $this->ideField($page);
+        $this->assertSame(['vscode' => 'VS Code', 'idea' => 'IntelliJ IDEA', 'phpstorm' => 'PhpStorm'], $ide->getOptions());
+        $this->assertSame([], array_values(array_map(fn ($action) => $action->getName(), array_filter($ide->getHintActions(), fn ($action) => $action->isVisible()))));
     }
 
     public function test_the_button_only_shows_to_users_who_can_read_files(): void

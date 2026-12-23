@@ -11,10 +11,12 @@ use App\Models\User;
 use Filament\Actions\Action;
 use Filament\Facades\Filament;
 use Filament\Forms\Components\Field;
+use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Toggle;
 use Filament\Forms\Components\ToggleButtons;
 use Filament\Notifications\Notification;
 use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Components\Utilities\Set;
 use Filament\Support\Enums\Width;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Js;
@@ -104,12 +106,19 @@ class OpenInIdeAction
                 ->default(fn () => $preferences->choices($user)[0]->value ?? null)
                 ->inline()
                 ->required()
-                ->in(fn (Get $get) => array_keys($options($get))),
-            Toggle::make('show_all')
-                ->label(fn () => trans('open-in-ide::actions.show_all'))
-                ->helperText(fn () => trans('open-in-ide::actions.show_all_help'))
-                ->visible($hasMore)
-                ->live(),
+                ->in(fn (Get $get) => array_keys($options($get)))
+                // A link above the choices, so the form keeps a single toggle. Pelican turns actions into icon
+                // buttons unless their name starts with "hint_".
+                ->hintAction(
+                    Action::make('hint_show_all_ides')
+                        ->label(fn () => trans('open-in-ide::actions.show_all'))
+                        ->tooltip(fn () => trans('open-in-ide::actions.show_all_help'))
+                        ->link()
+                        ->visible(fn (Get $get) => $hasMore && !$get('show_all'))
+                        ->action(fn (Set $set) => $set('show_all', true)),
+                ),
+            Hidden::make('show_all')
+                ->default(false),
             Toggle::make('always')
                 ->label(fn () => trans('open-in-ide::actions.open_always'))
                 ->helperText(fn () => trans('open-in-ide::actions.open_always_help')),
