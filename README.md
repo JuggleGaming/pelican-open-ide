@@ -1,0 +1,1 @@
+# pelican-open_in_ide
