@@ -2,6 +2,7 @@
 
 namespace JuggleGaming\OpenInIde\Tests\Feature;
 
+use App\Enums\CustomizationKey;
 use App\Filament\Pages\Auth\EditProfile;
 use App\Filament\Server\Resources\Files\Pages\ListFiles;
 use App\Models\Server;
@@ -107,6 +108,22 @@ class ActionTest extends TestCase
 
         $header = substr($html, (int) strpos($html, 'fi-header-actions-ctn'), (int) strpos($html, 'fi-ta-header-toolbar') - (int) strpos($html, 'fi-header-actions-ctn'));
         $this->assertStringContainsString('display: none', $header);
+    }
+
+    public function test_the_toolbar_button_has_the_size_of_the_other_toolbar_buttons(): void
+    {
+        [$user] = $this->signIn();
+
+        foreach ([true => 'fi-icon-btn fi-size-md', false => 'fi-btn fi-size-md'] as $iconButtons => $classes) {
+            $user->setCustomization(CustomizationKey::ButtonStyle, (bool) $iconButtons);
+            $this->actingAs($user->fresh());
+
+            $html = Livewire::test(ListFiles::class, ['path' => '/'])->html();
+            $toolbar = substr($html, (int) strpos($html, 'fi-ta-header-toolbar'));
+
+            $this->assertMatchesRegularExpression('/<button[^>]*class="[^"]*' . preg_quote($classes, '/') . '[^"]*"[^>]*data-open-in-ide/s', $toolbar);
+            $this->assertMatchesRegularExpression('/<button[^>]*class="[^"]*fi-ac-[a-z-]*action[^"]*' . preg_quote($classes, '/') . '/s', $toolbar);
+        }
     }
 
     public function test_the_button_only_shows_to_users_who_can_read_files(): void

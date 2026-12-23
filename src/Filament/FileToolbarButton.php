@@ -32,6 +32,8 @@ class FileToolbarButton
             return '';
         }
 
+        // Rendered like the toolbar's own buttons (New file, New folder ...), so all of them have the same size:
+        // with the "icon buttons" style an icon button with an extra large icon, otherwise a button with a hidden label.
         return Blade::render(<<<'BLADE'
             @if ($iconButton)
                 <x-filament::icon-button
@@ -47,7 +49,7 @@ class FileToolbarButton
                 <x-filament::button
                     color="primary"
                     :icon="$icon"
-                    :icon-size="\Filament\Support\Enums\IconSize::Large"
+                    :label-sr-only="true"
                     :tooltip="$label"
                     wire:click="mountAction('{{ $name }}')"
                     data-open-in-ide
